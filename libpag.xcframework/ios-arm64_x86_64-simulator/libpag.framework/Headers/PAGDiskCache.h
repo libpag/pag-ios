@@ -2,7 +2,7 @@
 //
 //  Tencent is pleased to support the open source community by making libpag available.
 //
-//  Copyright (C) 2021 Tencent. All rights reserved.
+//  Copyright (C) 2021 THL A29 Limited, a Tencent company. All rights reserved.
 //
 //  Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file
 //  except in compliance with the License. You may obtain a copy of the License at
@@ -23,6 +23,16 @@
  * Defines methods to manage the disk cache capabilities.
  */
 PAG_API @interface PAGDiskCache : NSObject
+
+/**
+ * Sets the disk cache directory. This should be called before any disk cache operations.
+ * If the directory does not exist, it will be created automatically.
+ * Directory changes are ignored while sequence files are open, including files awaiting
+ * asynchronous closure. Release all decoders before switching to a different directory.
+ * @param dir The absolute path of the cache directory. Pass nil or empty string to use the
+ * platform default cache directory.
+ */
++ (void)SetCacheDir:(NSString*)dir;
 
 /**
  * Returns the size limit of the disk cache in bytes. The default value is 1 GB.
